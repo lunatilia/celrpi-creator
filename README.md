@@ -1,6 +1,6 @@
 # celrpi-creator
 
-Creating CentOS Stream Userland 9 OS Image for Raspberry Pi 4 and 5.
+Creating CentOS Stream 9 Userland OS Image for Raspberry Pi 4 and 5.
 
 ## Examples
 
@@ -28,7 +28,7 @@ podman run --rm --privileged docker.io/tonistiigi/binfmt --install arm64
 podman build -t celrpi-creator:el9 container/
 ```
 
-#### Build the CentOS Stream Userland 9 OS Image
+#### Build the CentOS Stream 9 Userland OS Image
 
 ```
 mkdir release
