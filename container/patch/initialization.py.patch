@@ -1,6 +1,6 @@
---- a/initialization.py
-+++ b/initialization.py
-@@ -79,6 +79,9 @@
+--- initialization.py   2026-10-16 22:16:47.000000000 +0900
++++ initialization.py   2026-12-05 21:47:45.000000000 +0900
+@@ -80,6 +80,9 @@
  def _set_default_label_type():
      """Set up the default label type."""
      if not conf.storage.gpt:

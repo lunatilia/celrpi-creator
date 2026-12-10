@@ -19,13 +19,13 @@ setenforce 0
 #### Execute qemu-user-static
 
 ```
-podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+podman run --rm --privileged docker.io/tonistiigi/binfmt --install arm64
 ```
 
 #### Build celrpi-creator
 
 ```
-podman build -t celrpi-creator:el9 docker/
+podman build -t celrpi-creator:el9 container/
 ```
 
 #### Build the CentOS Stream Userland 9 OS Image
@@ -38,6 +38,6 @@ podman run --privileged --rm -it \
 -v $PWD/release:/release \
 -v $PWD/kickstart:/BUILDDIR/kickstart \
 -t celrpi-creator:el9 \
-celrpi-creator --config kickstart/csu9rpi-minimal-ks.cfg --name CentOS-Stream-Userland-9-rpi-minimal
+celrpi-creator --config kickstart/csu9rpi-minimal-ks.cfg --name CentOS-Stream-9-Userland-rpi-minimal
 ```
 
