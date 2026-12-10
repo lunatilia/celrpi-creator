@@ -1,9 +1,9 @@
---- a/platform.py
-+++ a/platform.py
-@@ -460,6 +460,33 @@
+--- a/platform.py       2026-11-06 09:00:00.000000000 +0900
++++ b/platform.py       2026-12-06 00:10:58.764301987 +0900
+@@ -410,6 +410,33 @@
          return dict(super().stage1_constraints, **constraints)
- 
- 
+
+
 +class Aarch64RPI(Platform):
 +
 +    @property
@@ -34,7 +34,7 @@
  def get_platform():
      """Check the architecture of the system and return an instance of a
         Platform subclass to match.  If the architecture could not be determined,
-@@ -492,6 +519,8 @@
+@@ -440,6 +467,8 @@
          return X86()
      elif arch.is_arm():
          return ARM()
@@ -42,4 +42,4 @@
 +        return Aarch64RPI()
      else:
          raise SystemError("Could not determine system architecture.")
- 
+

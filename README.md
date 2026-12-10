@@ -1,12 +1,12 @@
 # celrpi-creator
 
-Creating CentOS Stream Userland 9 OS Image for Raspberry Pi 4 and 5.
+Creating CentOS Stream 10 Userland OS Image for Raspberry Pi 4 and 5.
 
 ## Examples
 
 ### Execution Environment
 
-- CentOS Stream 9 (x86_64)
+- CentOS Stream 10 (x86_64)
 - Environment constructed with standard partition configuration
 - podman installed
 
@@ -19,16 +19,16 @@ setenforce 0
 #### Execute qemu-user-static
 
 ```
-podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+podman run --rm --privileged docker.io/tonistiigi/binfmt --install arm64
 ```
 
 #### Build celrpi-creator
 
 ```
-podman build -t celrpi-creator:el9 docker/
+podman build -t celrpi-creator:el10 container/
 ```
 
-#### Build the CentOS Stream Userland 9 OS Image
+#### Build the CentOS Stream 10 Userland OS Image
 
 ```
 mkdir release
@@ -37,7 +37,7 @@ podman run --privileged --rm -it \
 -v /dev:/dev \
 -v $PWD/release:/release \
 -v $PWD/kickstart:/BUILDDIR/kickstart \
--t celrpi-creator:el9 \
-celrpi-creator --config kickstart/csu9rpi-minimal-ks.cfg --name CentOS-Stream-Userland-9-rpi-minimal
+-t celrpi-creator:el10 \
+celrpi-creator --config kickstart/csu10rpi-minimal-ks.cfg --name CentOS-Stream-10-Userland-rpi-minimal
 ```
 
